@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+JP:wght@500;600;700&display=swap"><style>
+      @keyframes portfolioRevealFallback {
+        to { opacity: 1; }
+      }
+      [data-detail-page]:not([data-ready]),
+      [data-page-header]:not([data-ready]),
+      [data-home]:not([data-ready]) {
+        opacity: 0;
+        animation: portfolioRevealFallback 240ms ease-out 700ms forwards;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-detail-page]:not([data-ready]),
+        [data-page-header]:not([data-ready]),
+        [data-home]:not([data-ready]) {
+          animation-duration: 1ms;
+        }
+      }
+      html[data-js-fallback="true"] [data-book-view],
+      html[data-js-fallback="true"] .detail-book-toolbar,
+      html[data-js-fallback="true"] .detail-book-expanded-bar {
+        display: none !important;
+      }
+      html[data-js-fallback="true"] [data-book-expanded][hidden] {
+        display: block !important;
+      }
+    </style><noscript><style>
+        [data-detail-page], [data-page-header], [data-home] {
+          opacity: 1 !important;
+          animation: none !important;
+        }
+        .detail-video-frame[data-video-embed-frame] .detail-video-iframe {
+          opacity: 1 !important;
+          animation: none !important;
+        }
+        [data-book-view], .detail-book-toolbar, .detail-book-expanded-bar {
+          display: none !important;
+        }
+        [data-book-expanded][hidden] {
+          display: block !important;
+        }
+      </style></noscript><script>
+      (function () {
+        var scriptFailed = false;
+        function reveal(forceFallback) {
+          var targets = document.querySelectorAll('[data-detail-page], [data-page-header], [data-home]');
+          var revealedAny = false;
+          for (var i = 0; i < targets.length; i++) {
+            if (!targets[i].hasAttribute('data-ready')) {
+              targets[i].setAttribute('data-ready', 'fallback');
+              revealedAny = true;
+            }
+          }
+          if (!revealedAny && !forceFallback) return;
+          var embeds = document.querySelectorAll('[data-video-embed-frame]:not([data-embed-ready])');
+          for (var j = 0; j < embeds.length; j++) {
+            embeds[j].setAttribute('data-embed-ready', 'fallback');
+          }
+          if (!document.querySelector('[data-initialized="true"]')) {
+            document.documentElement.setAttribute('data-js-fallback', 'true');
+          }
+        }
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (target && target.tagName === 'SCRIPT') {
+            scriptFailed = true;
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', function () { reveal(true); }, { once: true });
+            } else {
+              reveal(true);
+            }
+          }
+        }, true);
+        var schedule = function () {
+          window.setTimeout(function () {
+            reveal(scriptFailed);
+          }, 800);
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', schedule, { once: true });
+        } else {
+          schedule();
+        }
+      })();
+    </script><title>このウェブ — 再生産</title><link rel="stylesheet" href="/_astro/client-router.CGf5bd0p.css"><link rel="stylesheet" href="/_astro/MixedText.1fSjpnXb.css"><link rel="stylesheet" href="/_astro/ContentBlocks.JMtmT1Ud.css"><link rel="stylesheet" href="/_astro/viewer.BuCxA3fU.css"></head><body class="detail-body"><header class="page-header" data-page-header><a class="page-header-title ja" data-detail-home-link href="/" lang="ja" aria-label="このウェブ（トップページへ戻る）">このウェブ</a><a class="page-header-identity ja" data-detail-identity data-identity-default-mode="author" href="/about/" aria-label="崔政さんの紹介"><span class="detail-identity-state is-active" data-identity-author aria-hidden="false"><span class="detail-identity-reading detail-identity-reading-author">サイセイ</span><span><span class="detail-identity-prefix" lang="en">By </span>崔政さん</span></span></a></header><main class="detail-page detail-page--work" data-detail-page data-page-type="work" data-work-id="kono-web" data-feature-zoomable="false" data-feature-live-canvas="false"><div class="detail-flow" data-detail-content style="--hero-ratio: 1.45;"><figure class="detail-block detail-block--media detail-block--hero detail-block--kono-web-hero" data-detail-hero><div class="kono-web-hero" data-kono-web-hero role="img" aria-label="このウェブ"><div class="kono-web-stage"><canvas class="kono-web-canvas"></canvas></div></div></figure><section class="detail-block detail-block--text"><div class="detail-meta"><div class="detail-meta-group"><p class="detail-meta-line" lang="en">2026</p></div><div class="detail-meta-group"><p class="detail-meta-line ja" lang="ja">ウェブ</p><p class="detail-meta-line ja" lang="ja">インタラクション</p></div></div><div class="detail-prose"><p class="detail-paragraph ja" lang="ja">これまでの作品を、ウェブという媒体の上で再構成した。</p><p class="detail-paragraph ja" lang="ja">ウェブ開発の経験がほとんどない私にとって、生成<span class="latin" lang="en">AI</span>を使った今回の制作は、驚きの連続だった。少し前までなら、実現するために何ヶ月も勉強しなければならなかったようなことが、今では自分にもできてしまう。面白いと感じる一方で、その変化の速さには、少し怖さも感じている。</p><p class="detail-paragraph ja" lang="ja">しかし、実際につくってみると、思い通りにならないことも多い。わずかな動きの違和感をなくすために何度も修正を繰り返したり、そもそもその機能が必要なのかと考え直したり。技術的にできることが増えても、何が良いのかを判断することは、決して簡単にはならなかった。</p><p class="detail-paragraph ja" lang="ja">技術を習得することと、技術を理解することは、おそらく別のことなのだと思う。人が何を面白いと感じ、何に不便を感じ、どのようにものを理解するのか。技術がこれほど身近になっていく中で、そうした他者への想像力は、これまで以上に大切になるのかもしれない。</p><p class="detail-paragraph ja" lang="ja">このウェブは、作品を見てもらうためにつくり始めたものだが、いつの間にか、自分がこれからデザインという仕事にどう向き合っていくのかを考えるきっかけにもなった。</p></div></section></div></main></body></html><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.Bd6yUHp-.js"></script>

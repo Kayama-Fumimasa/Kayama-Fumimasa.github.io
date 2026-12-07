@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="396.85" height="396.85" viewBox="0 0 396.85 396.85">
+<g>
+<g inkscape:groupmode="layer" inkscape:label="印刷部分">
+<path transform="matrix(1,0,0,-1,0,396.85)" d="M209.211 198.425H198.425V209.211H209.211Z" fill="#f0047f"/>
+<path transform="matrix(1,0,0,-1,0,396.85)" d="M198.425 184.973H184.973V198.425H198.425Z" fill="#ffff01"/>
+<path transform="matrix(1,0,0,-1,0,396.85)" d="M198.425 198.425H176.735V220.115H198.425Z" fill="#01a0c6"/>
+<path transform="matrix(1,0,0,-1,0,396.85)" d="M211.181 185.669H198.425V198.425H211.181Z" fill="#040404"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="无需印刷部分">
+</g>
+</g>
+</svg>

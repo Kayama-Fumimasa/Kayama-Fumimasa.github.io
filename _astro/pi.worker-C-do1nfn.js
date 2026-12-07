@@ -1,0 +1,1 @@
+(function(){function e(e=851){let t=10n**BigInt(e+24);function n(e){let n=BigInt(e),r=n*n,i=t/n,a=0n,o=1n,s=1n;for(;i;)a+=i/o*s,i/=r,o+=2n,s=-s;return a}let r=((16n*n(5)-4n*n(239))/10n**BigInt(24)).toString().padStart(e+1,`0`);return`${r[0]}.${r.slice(1)}`}self.onmessage=()=>{try{self.postMessage({pi:e()})}catch(e){self.postMessage({error:String(e)})}}})();

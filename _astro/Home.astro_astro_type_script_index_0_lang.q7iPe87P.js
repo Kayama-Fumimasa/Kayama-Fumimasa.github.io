@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.1rdcCiao.js";e({waitForFonts:!0});
