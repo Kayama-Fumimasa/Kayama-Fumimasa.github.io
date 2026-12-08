@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.Dmv0iUY5.js";e({waitForFonts:!0});
