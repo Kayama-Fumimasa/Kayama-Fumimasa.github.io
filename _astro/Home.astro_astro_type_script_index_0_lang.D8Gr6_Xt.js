@@ -1,1 +1,0 @@
-import{t as e}from"./client-router.DcsxF6fO.js";e({waitForFonts:!0});
