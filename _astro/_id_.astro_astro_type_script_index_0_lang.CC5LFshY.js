@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.CGMyQwhG.js";e();
