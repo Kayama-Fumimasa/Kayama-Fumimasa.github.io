@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.BMvF1puE.js";e({waitForFonts:!0});
