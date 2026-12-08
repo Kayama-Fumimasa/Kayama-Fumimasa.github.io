@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.CJ6cLvbe.js";e({waitForFonts:!0});
