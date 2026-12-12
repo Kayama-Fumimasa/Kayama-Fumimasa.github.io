@@ -1,1 +1,0 @@
-import{t as e}from"./client-router.Ce--yRGD.js";e();
