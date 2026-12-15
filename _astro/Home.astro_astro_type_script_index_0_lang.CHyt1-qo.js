@@ -1,1 +1,0 @@
-import{t as e}from"./client-router.BGw087xZ.js";e({waitForFonts:!0});
