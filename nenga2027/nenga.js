@@ -250,12 +250,16 @@ const Nenga = (() => {
     s = once(s); if (/%[c-f][0-9a-f]%[89ab][0-9a-f]/i.test(s)) s = once(s);
     return s.replace(/\r/g, '').replace(/\s*[|~]\s*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
+  // 裏の署名。呼び名が届いたときだけ、次の行に To を添える
+  const signOf = r => `By ${r.from || 'AI'}` + (r.to ? `\nTo ${r.to}` : '');
   function parseHash(hash) {
-    const h = String(hash || '').replace(/^#/, ''); let m = '', from = '';
-    const a = h.match(/^m=([\s\S]*?)(?:&from=([^&]*))?$/), b = h.match(/^from=([^&]*)&m=([\s\S]*)$/);
-    if (a) { m = a[1]; from = a[2] || ''; } else if (b) { m = b[2]; from = b[1]; }
+    // m は返事、from は AI の名前、to は受け取る人の呼び名。from と to は、前後どちらにあってもよい
+    let h = String(hash || '').replace(/^#/, ''), q; const who = { from: '', to: '' };
+    while ((q = h.match(/^(from|to)=([^&]*)&/))) { who[q[1]] = q[2]; h = h.slice(q[0].length); }
+    while ((q = h.match(/&(from|to)=([^&]*)$/))) { who[q[1]] ||= q[2]; h = h.slice(0, q.index); }
+    const m = h.startsWith('m=') ? h.slice(2) : '', name = (v, blank, max) => { const t = decode(v).replace(/\s+/g, ' ').trim(); return blank.test(t) ? '' : [...t].slice(0, max).join(''); };
     let message = decode(m); if (!message.includes(' ') && /[a-z,.]\+[a-z].*\+/i.test(message)) message = message.replaceAll('+', ' '); if (!message || /^(PESAN|UCAPAN|MESSAGE)$/i.test(message)) return { ok: false };
-    return { ok: true, message: message.slice(0, 600), from: decode(from).replace(/\n/g, ' ').slice(0, 40) };
+    return { ok: true, message: message.slice(0, 600), from: name(who.from, /^(NAMA|NAME)$/i, 40), to: name(who.to, /^(AKU|NAMA|NAME|USER|undefined|null)$/i, 24) };
   }
   /* ---- 裏面の文字 ----
    * 値は Figma「Nenga2027 背面」と同じ（紙は 2352 × 3366）。和文と中文は明朝、半角の英数字は年賀状の字形で組む。 */
@@ -311,9 +315,11 @@ const Nenga = (() => {
         const zh = isChinese(text), font = zh ? SONGTI : MINCHO; let em = EM, L, lead, rows;
         for (; ; em -= 6) { lead = em * LEAD; L = setLines(text, Math.floor(aw / (em / 2) + .05), !zh); rows = Math.floor((ah - em) / lead + .01) - 1; if (L.length > rows) L = setLines(text, Math.floor(aw / (em / 2) + .05), false); if (L.length <= rows || em <= 48) break; }
         if (L.length > rows) { L.length = rows; L[rows - 1] = L[rows - 1].replace(/.$/u, '…'); }
+        // 最後の行に一、二文字だけ残るときは、行の数を変えずに少し早めに折る
+        else { const max = Math.floor(aw / (em / 2) + .05), least = 10, K = text.split('\n').flatMap(p => { const base = setLines(p, max, !zh); if (base.length < 2 || cellsOf(base.at(-1)) >= least) return base; for (let w = max - 1; w > max * .7; w--) { const t = setLines(p, w, !zh); if (t.length > base.length) break; if (cellsOf(t.at(-1)) >= least) return t; } return base; }); if (K.length <= rows) L = K; }
         const top = ay + (align === 'middle' ? (ah - (L.length + 1) * lead - em) / 2 : 0), base = (lead - em) / 2 + em * .88;
         L.forEach((s, i) => row(ctx, s, ax, top + i * lead + base, { em, font }, INK));
-        const small = em * 2 / 3; row(ctx, sign, ax, top + (L.length + 1) * lead + small * 1.14, { em: small, half: small * .6, latin: small }, INK);
+        const small = em * 2 / 3; String(sign || '').split('\n').forEach((t, i) => row(ctx, t, ax, top + (L.length + 1) * lead + small * (1.14 + i * LEAD), { em: small, half: small * .6, latin: small, font: zh ? SONGTI : MINCHO }, INK));
       }
       if (note) { const em = 45, lead = 67.5, L = note.split('\n').flatMap(p => setLines(p.trim(), 66)), top = 3196.5 - L.length * lead; L.forEach((s, i) => row(ctx, s, 186, top + i * lead + (lead - em) / 2 + em * .88, { em }, '#000'));
         if (code && code.rows) { const S = L.length * lead, n = code.rows.length, q = S / n; ctx.beginPath(); code.rows.forEach((r, y) => { for (let x = 0; x < n; x++) if (r[x] === '1') { let e = x; while (r[e] === '1') e++; ctx.rect(2165.5 - S + x * q, 3196.5 - S + y * q, (e - x) * q, q); x = e; } }); ctx.fillStyle = '#000'; ctx.fill(); } }
@@ -321,7 +327,7 @@ const Nenga = (() => {
     };
   }
 
-  return { backWriter, addFont, isChinese, CW, CH, effort, layout, bodyText, loadCard, loadScene, drawCard, createShow, timeline, sheetPose, parseHash };
+  return { backWriter, addFont, isChinese, CW, CH, effort, layout, bodyText, loadCard, loadScene, drawCard, createShow, timeline, sheetPose, parseHash, signOf };
 })();
 
 /* 引き。nenga48 の場面エンジンを移したもの。

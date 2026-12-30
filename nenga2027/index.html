@@ -4,7 +4,7 @@
         var href = location.href, at = href.indexOf('#'), hash = at < 0 ? '' : href.slice(at);
         try {
           var key = 'portfolio:nenga:reply';
-          if (/^#(?:from=[^&]*&)?m=./.test(hash)) sessionStorage.setItem(key, JSON.stringify({ hash: hash }));
+          if (/^#(?:(?:from|to)=[^&]*&)*m=./.test(hash)) sessionStorage.setItem(key, JSON.stringify({ hash: hash }));
           else if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify({ blank: true }));
           sessionStorage.setItem('portfolio:nenga:arrive', '1');
           sessionStorage.setItem('portfolio:home:' + base, 'nenga2027');
