@@ -80,7 +80,7 @@ const Nenga = (() => {
     A.fallback.clear();
     const D = A.art.defaults, same = bodyText(card).trim() === D.text.replaceAll('{URL}', D.url).trim(), sameLead = card.lead === D.lead;
     const out = [];
-    const put = (ch, r, c, ref, y) => { const k = A.art.glyphs[ref[3]] || [0, 1, 0]; out.push({ a: glyphFor(A, ch, k[1], k[2]), col: A.colors[ref[4]], x: c * STEP + 3, y: y ?? TOP + r * LINE, ch, r, c, layer: LAYER[ref[7]] }); };
+    const put = (ch, r, c, ref, y, deep = 0) => { const k = A.art.glyphs[ref[3]] || [0, 1, 0]; out.push({ a: glyphFor(A, ch, k[1], k[2]), col: deep ? A.colors[ref[4]].map((v, i) => Math.round(v + ([38, 98, 138][i] - v) * deep)) : A.colors[ref[4]], x: c * STEP + 3, y: y ?? TOP + r * LINE, ch, r, c, layer: LAYER[ref[7]] }); };
     const row1 = [];
     for (const q of A.art.cells) {
       if (q[7] === 'b' && !same) continue;
@@ -95,7 +95,7 @@ const Nenga = (() => {
       const L = layout(card);
       for (let k = 0; k < ROWS; k++) {
         const r = BODY0 + k;
-        if (k < L.lines.length) { const { s } = justify(L.lines[k], r); for (let i = 0; i < Math.min(s.length, WIDTH); i++)if (s[i] !== ' ') put(s[i], r, COL0 + i, near(A, r, COL0 + i)); }
+        if (k < L.lines.length) { const { s } = justify(L.lines[k], r), deep = s.includes('kayama') ? .85 : 0; for (let i = 0; i < Math.min(s.length, WIDTH); i++)if (s[i] !== ' ') put(s[i], r, COL0 + i, near(A, r, COL0 + i), undefined, deep); } // 住所の行は、水面の淡い所にあっても読めるように藍を深くする
         else for (let i = 0; i < WIDTH; i++) { const h = water(i, r); if (h !== ' ') put(h, r, COL0 + i, near(A, r, COL0 + i)); }
       }
     }
