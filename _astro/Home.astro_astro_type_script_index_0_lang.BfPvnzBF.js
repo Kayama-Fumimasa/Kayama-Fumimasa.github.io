@@ -1,0 +1,1 @@
+import{t as e}from"./client-router.CMkwL1la.js";e({waitForFonts:!0});
