@@ -14,6 +14,7 @@ const Nenga = (() => {
 
   /* ---- 本文の組版 ---- */
   function bodyText(card) { return card.text.replaceAll('{URL}', card.url); }
+  function skyText(card) { return String(card.sky || '').replaceAll('{URL}', card.url).trim(); } // 空の二行目。住所は、濃く読みやすいここに置く
   // 受取 URL は前後に飾りを置かず、途中で折らない
   function wrap(words) {
     const lines = []; let cur = [], len = 0;
@@ -27,7 +28,7 @@ const Nenga = (() => {
   function layout(card, A) {
     if (A && bodyText(card).trim() === A.art.defaults.text.replaceAll('{URL}', A.art.defaults.url).trim()) return { lines: [], errors: [], joined: false, used: ROWS, max: ROWS };
     const src = bodyText(card).replace(/\r/g, '').trim(), errors = [];
-    const bad = [...new Set([...(src + card.lead + card.titles.join('')).replace(/[\x20-\x7e\n]/g, '')])];
+    const bad = [...new Set([...(src + card.lead + skyText(card) + card.titles.join('')).replace(/[\x20-\x7e\n]/g, '')])];
     if (bad.length) errors.push('使えない文字：' + bad.slice(0, 12).join(' ') + '（半角英数字と記号のみ）');
     const paras = src.split('\n').map(p => p.trim().split(/\s+/).filter(Boolean)).filter(p => p.length);
     const long = paras.flat().find(w => w.length > WIDTH);
@@ -36,6 +37,7 @@ const Nenga = (() => {
     if (lines.length > ROWS) { lines = wrap(paras.flat()); joined = true; }
     if (lines.length > ROWS) errors.push(`本文が ${lines.length - ROWS} 行はみ出しています（上限 ${ROWS} 行）`);
     if (card.lead.length > WIDTH) errors.push('空の一文が長すぎます');
+    if (skyText(card).length > WIDTH) errors.push('空の二行目が長すぎます');
     return { lines, errors, joined, used: lines.length, max: ROWS };
   }
   const water = (i, r) => hash(i, r) > .17 ? '~-=;:,+*/\\'[Math.floor(hash(i + 7, r) * 10)] : ' ';
@@ -81,9 +83,10 @@ const Nenga = (() => {
     const D = A.art.defaults, same = bodyText(card).trim() === D.text.replaceAll('{URL}', D.url).trim(), sameLead = card.lead === D.lead;
     const out = [];
     const put = (ch, r, c, ref, y) => { const k = A.art.glyphs[ref[3]] || [0, 1, 0]; out.push({ a: glyphFor(A, ch, k[1], k[2]), col: A.colors[ref[4]], x: c * STEP + 3, y: y ?? TOP + r * LINE, ch, r, c, layer: LAYER[ref[7]] }); };
-    const row1 = [];
+    const row1 = [], sky = skyText(card), row2 = [];
     for (const q of A.art.cells) {
       if (q[7] === 'b' && !same) continue;
+      if (sky && q[0] === 2 && q[7] !== 'b') { row2.push(q); if (q[1] < COL0 + sky.length + 1) continue; }
       if (!sameLead && q[0] === 1 && q[7] !== 'b') { row1.push(q); if (q[1] < COL0 + Math.max(card.lead.length, D.lead.length) + 1) continue; }
       out.push({ a: q[3] >= 0 ? A.glyph[q[3]] : glyphFor(A, q[2], 1, 0), col: A.colors[q[4]], x: q[5], y: q[6], ch: q[2], r: q[0], c: q[1], layer: LAYER[q[7]] });
     }
@@ -91,6 +94,7 @@ const Nenga = (() => {
       const leadY = row1.find(q => q[7] === 'l')?.[6], pick = c => row1.reduce((a, b) => Math.abs(b[1] - c) < Math.abs(a[1] - c) ? b : a);
       for (let c = COL0; c < COL0 + Math.max(card.lead.length, D.lead.length) + 1 && c <= COL1; c++) { const i = c - COL0, ch = i < card.lead.length ? card.lead[i] : i === card.lead.length ? ' ' : (i % 2 ? '=' : '+'); if (ch !== ' ') { const n = pick(c); put(ch, 1, c, n, i < card.lead.length ? leadY : n[6]); } }
     }
+    for (let i = 0; i < Math.min(sky.length, WIDTH); i++) if (sky[i] !== ' ') { const c = COL0 + i, n = row2.reduce((a, b) => Math.abs(b[1] - c) < Math.abs(a[1] - c) ? b : a); put(sky[i], 2, c, n, n[6]); }
     if (!same) {
       const L = layout(card);
       for (let k = 0; k < ROWS; k++) {
