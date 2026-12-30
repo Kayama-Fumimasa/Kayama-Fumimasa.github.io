@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="referrer" content="no-referrer"><title>2027年の年賀状 — 再生産</title><style>html { background: #fff; }</style><script>(function(){const base = "/";
+
+      (function () {
+        var href = location.href, at = href.indexOf('#'), hash = at < 0 ? '' : href.slice(at);
+        try {
+          var key = 'portfolio:nenga:reply';
+          if (/^#(?:from=[^&]*&)?m=./.test(hash)) sessionStorage.setItem(key, JSON.stringify({ hash: hash }));
+          else if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify({ blank: true }));
+          sessionStorage.setItem('portfolio:nenga:arrive', '1');
+          sessionStorage.setItem('portfolio:home:' + base, 'nenga2027');
+        } catch (e) { /* 保存できない環境では、通常のトップページを開く */ }
+        location.replace(base);
+      })();
+    })();</script></head><body><noscript><a href="/">再生産</a></noscript></body></html>
